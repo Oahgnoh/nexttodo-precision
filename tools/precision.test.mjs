@@ -4,7 +4,7 @@ import test from 'node:test';
 import { files } from './generate.mjs';
 
 const plugin = JSON.parse(readFileSync('plugin.json'));
-const [theme] = plugin.themes;
+const [theme, enhanced] = plugin.themes;
 
 test('the generated manifest and assets match the sources byte for byte', () => {
   for (const [path, value] of Object.entries(files())) {
@@ -12,12 +12,14 @@ test('the generated manifest and assets match the sources byte for byte', () => 
   }
 });
 
-test('one theme, no pages or permissions, 24 separate vector glyphs and 14 folder colors', () => {
+test('both themes share 24 glyphs, 14 folder colors and a click; no pages or permissions', () => {
   assert.deepEqual(Object.keys(plugin).sort(), [
     'api', 'author', 'categories', 'description', 'icon', 'name', 'screens', 'screenshots', 'themes', 'version',
   ]);
   assert.equal(plugin.api, '1.4');
-  assert.equal(plugin.themes.length, 1);
+  assert.deepEqual(plugin.themes.map(t => t.id), ['precision', 'precision-enhanced']);
+  assert.deepEqual(Object.keys(enhanced).sort(), Object.keys(theme).sort());
+  for (const key of ['icons', 'sounds', 'folders']) assert.deepEqual(enhanced[key], theme[key]);
   assert.deepEqual(plugin.categories, ['theme']);
   assert.deepEqual(Object.keys(theme).sort(), [
     'base', 'dark', 'folders', 'icons', 'id', 'light', 'name', 'options', 'sounds', 'style',
@@ -61,12 +63,16 @@ function merge(base, patch) {
   return result;
 }
 
-function luminance(hex) {
+function linearRGB(hex) {
   assert.match(hex, /^#[\dA-F]{6}$/);
-  const [r, g, b] = hex.slice(1).match(/../g).map(s => {
+  return hex.slice(1).match(/../g).map(s => {
     const x = parseInt(s, 16) / 255;
     return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
   });
+}
+
+function luminance(hex) {
+  const [r, g, b] = linearRGB(hex);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
@@ -74,38 +80,90 @@ function contrast(colors, a, b, min = 4.5) {
   const x = luminance(colors[a]), y = luminance(colors[b]);
   const ratio = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   assert.ok(ratio >= min, `${a} / ${b} = ${ratio.toFixed(2)} < ${min}`);
+  return ratio;
 }
 
-test('216 unique combinations, both modes, no lost settings or unreadable text', () => {
-  assert.deepEqual(theme.options.map(o => o.choices.length), [4, 3, 3, 2, 3]);
-  assert.deepEqual(theme.options.map(o => o.choices[0].id), ['cobalt', 'compact', 'both', 'rounded', 'none']);
+test('graph states have a consistent lightness order, even without hue', () => {
+  // Internal design floors for fills, not WCAG text thresholds. Check each palette
+  // once, including full-severity Machado et al. (2009) colour vision simulations.
+  const matrices = [
+    [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+    [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
+    [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]],
+  ];
+  for (const t of plugin.themes) for (const mode of ['light', 'dark']) {
+    const canvases = new Set();
+    for (const choice of t.options[0].choices) {
+      const c = { ...t[mode], ...choice[mode] };
+      canvases.add(c.surface);
+      const states = [c['graph-ready'], c['graph-waiting'], c['graph-done']];
+      if (mode === 'dark') states.reverse();
+      for (const matrix of [null, ...matrices]) {
+        const [low, mid, high] = states.map(hex => {
+          if (!matrix) return luminance(hex);
+          const rgb = linearRGB(hex);
+          const [r, g, b] = matrix.map(row => Math.max(0, Math.min(1, row.reduce((v, w, i) => v + w * rgb[i], 0))));
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        });
+        assert.ok(low < mid && mid < high, `${t.id}/${choice.id}/${mode}: graph order`);
+        assert.ok((high + 0.05) / (low + 0.05) >= 1.3, `${choice.id}/${mode}: ready vs done`);
+      }
+      contrast(c, 'graph-ready', 'graph-done', 1.48);
+      contrast(c, 'graph-ready', 'graph-waiting', 1.25);
+      contrast(c, 'graph-waiting', 'graph-done', 1.12);
+      if (mode === 'dark') {
+        const layers = ['surface', 'surface-low', 'group', 'surface-container', 'surface-high'];
+        for (let i = 1; i < layers.length; ++i) assert.ok(luminance(c[layers[i]]) > luminance(c[layers[i-1]]));
+      }
+    }
+    assert.equal(canvases.size, 4);
+  }
+});
+
+for (const [base, total, defaults] of [
+  [theme, 216, { accent: 'cobalt', density: 'compact', completed: 'both', shape: 'rounded', effect: 'none' }],
+  [enhanced, 96, { accent: 'cobalt', density: 'compact', shape: 'rounded', separators: 'full', edges: 'elbow' }],
+]) test(`${base.id}: ${total} unique combinations in both modes, no lost settings`, () => {
+  assert.deepEqual(Object.fromEntries(base.options.map(o => [o.id, o.choices[0].id])), defaults);
   const accents = {
     cobalt: ['#214FB6', '#9BBCFF'], graphite: ['#374151', '#D3DAE5'],
     pine: ['#176451', '#86D4BC'], iris: ['#5C4BA8', '#BCB0FF'],
   };
   let combinations = [[]];
-  for (const option of theme.options) {
+  for (const option of base.options) {
     assert.ok(option.name.en && option.name.zh);
     assert.equal(new Set(option.choices.map(c => c.id)).size, option.choices.length);
     combinations = combinations.flatMap(set => option.choices.map(choice => [...set, choice]));
   }
   const unique = new Set();
   for (const choices of combinations) {
-    const [accent, density, done, shape, effect] = choices.map(c => c.id);
-    let value = { light: theme.light, dark: theme.dark, style: theme.style };
+    const { accent, density, completed = 'strike', shape, effect = 'none', separators = 'inset', edges = 'elbow' } =
+      Object.fromEntries(choices.map((choice, i) => [base.options[i].id, choice.id]));
+    let value = { light: base.light, dark: base.dark, style: base.style };
     for (const { name, id, ...patch } of choices) {
       assert.ok(name.en && name.zh && id);
       value = merge(value, patch);
     }
     unique.add(JSON.stringify(value));
     const { light, dark, style } = value;
-    assert.deepEqual(style.rows, { look: 'list', density, done });
+    assert.deepEqual(style.rows, { look: 'list', density, done: completed });
+    assert.equal(style.text.leading, density === 'relaxed' ? 'relaxed' : 'standard');
+    assert.equal(style.separators, separators);
+    assert.deepEqual(style.graph, { radius: 6, edges, width: 2 });
     assert.deepEqual(style.checkbox, { shape, stroke: 2, mark: 'fill' });
     assert.equal(style.done, effect);
     assert.deepEqual([light.primary, dark.primary], accents[accent]);
     assert.deepEqual(Object.keys(light).sort(), Object.keys(dark).sort());
     for (const c of [light, dark]) {
-      assert.equal(c.primary, c['graph-edge']);
+      for (let i = 1; i <= 4; ++i) assert.equal(c[`background-${i}`], c.surface);
+      assert.ok(contrast(c, 'graph-edge', 'surface', 3) < contrast(c, 'primary', 'surface'));
+      contrast(c, 'primary', 'selection');
+      contrast(c, 'on-primary-container', 'graph-ready');
+      contrast(c, 'selection', 'group', 1.25);
+      if (base === enhanced) {
+        contrast(c, 'outline-variant', 'group', 1.8);
+        contrast(c, 'text-variant', 'group', 9);
+      }
       assert.equal(c.primary, c['chart-1']);
       assert.equal(new Set([1, 2, 3, 4, 5].map(i => c[`chart-${i}`])).size, 5);
       for (const bg of ['surface', 'surface-low', 'surface-container', 'surface-high', 'group']) {
@@ -125,5 +183,6 @@ test('216 unique combinations, both modes, no lost settings or unreadable text',
       }
     }
   }
-  assert.equal(unique.size, 216);
+  assert.equal(unique.size, total);
+  assert.ok(total <= 256);
 });

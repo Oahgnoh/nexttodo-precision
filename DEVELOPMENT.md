@@ -20,17 +20,17 @@ The output is `dist/plugin.zip`. `pnpm check` runs the SDK's strict check. Tag t
 
 ## 修改主题 · Editing the theme
 
-- [theme.mjs](tools/theme.mjs) — 成对的明暗色值、样式与五组选项。第一项直接使用基础主题，其余选项只覆盖有变化的字段。Defines `[light, dark]` pairs, styles and options. The first choice uses the base theme; subsequent choices override only changed fields.
+- [theme.mjs](tools/theme.mjs) — 两套主题共用配色、图标和音效。每个主题最多 256 种组合；保留原 `precision` 的选项 ID。Defines `[light, dark]` pairs and two sets of options. Stay under 256 combinations per theme. The first choice uses the base theme; subsequent choices override only changed fields.
 - [icons.mjs](tools/icons.mjs) — 24 个单路径图标。Each icon has a 24-unit view box and uses `currentColor`. The `from` icon requires plugin API 1.4.
 - [sound.mjs](tools/sound.mjs) — 生成约 105 毫秒的双段按键声。Synthesizes the optional click as mono, 16-bit PCM at 44.1 kHz.
 - [generate.mjs](tools/generate.mjs) — 从 `package.json` 读取版本。Regenerates `plugin.json`, `icons/*.svg` and `sounds/done.wav`. Commit these outputs alongside their sources. Do not edit generated files by hand.
-- [precision.test.mjs](tools/precision.test.mjs) — 检查生成物、音频、图标和全部 216 种组合。Tests source consistency, assets, all 216 option merges and contrast for both modes. Contrast thresholds apply to the tested color pairs, not to host-applied opacity or the entire app.
+- [precision.test.mjs](tools/precision.test.mjs) — 检查生成物、音频、图标、精工 216 种与增强版 96 种组合，以及三种色觉模拟下的节点明度顺序。Tests assets, 216 + 96 option merges, both modes and graph fill order under simulated protanopia, deuteranopia and tritanopia. Fill ratios are design targets, not WCAG text thresholds. Token tests do not cover host opacity or the entire app.
 
 ## 发布前预览 · Preview before release
 
 1. 从文件安装最终包，在「设置 → 外观」选择精工。Install the final ZIP from a file in a clean local profile and select Precision in Appearance.
 2. 在有依赖的示例清单中勾选一项，检查已完成、等待、可做三类节点。Use sample tasks, complete a prerequisite and check done, waiting and ready nodes in the graph.
-3. 切换四种强调色和明暗模式，检查列表与详情；切回第一项确认默认值。Try all accents, light and dark, and restore defaults. Check desktop and narrow layouts.
+3. 切换两套主题、四种强调色和明暗模式，检查列表与详情、增强版曲线与通栏分隔线；切回第一项确认默认值。Try both themes, all accents, light and dark, curves and full-width dividers. Check empty and long lists in Chinese and English on desktop and narrow layouts; restore defaults.
 4. 截图仅用虚构事项，不包含个人数据。Capture only sample data. The preview images in `screenshots/` are documentation, not theme backgrounds.
 
 [NextTodo 插件文档 · Plugin guide](https://juniexd.github.io/NextTodo/guide/plugins#主题)
