@@ -1,0 +1,18 @@
+{
+  "name": "nexttodo-precision",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "generate": "node tools/generate.mjs",
+    "test": "node --test tools/precision.test.mjs",
+    "build": "nexttodo-plugin build",
+    "check": "nexttodo-plugin check --strict",
+    "dev": "nexttodo-plugin dev"
+  },
+  "devDependencies": {
+    "@nexttodo/plugin": "1.8.0",
+    "vite": "8.4.6"
+  }
+}
