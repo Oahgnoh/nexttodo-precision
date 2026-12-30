@@ -2,17 +2,17 @@
 
 [简体中文](README.md) · [Download plugin](https://github.com/Oahgnoh/nexttodo-precision/releases/latest/download/plugin.zip)
 
-Two NextTodo themes for switching between long lists and dependency graphs. The accent marks selections and ready tasks, while warm tones signal waiting and reminders. No wallpaper, glass or card shadows.
+A NextTodo theme for switching between long lists and dependency graphs. The accent marks selections and ready tasks, while warm tones signal waiting and reminders. No wallpaper, glass or card shadows.
 
-**One plugin, two reading styles.** Precision keeps dividers aligned with the task text. Precision Enhanced gives text and outlines more contrast and strikes through completed titles without fading them.
+**One theme, two reading modes.** Standard aligns dividers with the text and strikes through and fades completed titles. Enhanced increases text and outline contrast, uses full-width dividers and strikes through completed titles without fading them.
 
 ![Precision in light mode](screenshots/light.png)
 
 ## How to use
 
 1. Go to **Settings → Plugins → Add plugin** in NextTodo. Install from GitHub using `Oahgnoh/nexttodo-precision`, or download **plugin.zip** from [Releases](https://github.com/Oahgnoh/nexttodo-precision/releases/latest) and install from a file. Do not use the source code archives.
-2. Enable the plugin. In **Settings → Appearance**, select **Precision** or **Precision Enhanced**. Light and dark modes follow the app. Existing users can keep Precision selected. No separate installation is needed.
-3. Open **Theme options** to customize it. For a short mechanical click, choose the theme sound under the completion sound setting. Otherwise the existing sound stays in place.
+2. Enable the plugin. In **Settings → Appearance**, select **Precision**. Light and dark modes follow the app.
+3. In **Theme options → Reading mode**, select **Standard** or **Enhanced**. For a short mechanical click, choose the theme sound under the completion sound setting. Otherwise the existing sound stays in place.
 
 ![Precision in dark mode](screenshots/dark.png)
 
@@ -20,27 +20,32 @@ The web app in local mode only supports installation from a file. If you cannot 
 
 ## Settings
 
-The first choice in each row is the default. Settings stay on this device. Each accent subtly tints the workspace: steel blue, neutral gray, soft green or pale violet. Relaxed spacing also increases line height.
+Six settings give 192 combinations. The first choice in each row is the default. Settings stay on this device. Switching reading modes keeps your accent, spacing, checkbox, effect and connectors. Relaxed spacing also increases line height.
 
-| Setting | Precision (216 combinations) | Precision Enhanced (96 combinations) |
-| --- | --- | --- |
-| Accent | Cobalt, Graphite, Pine, Iris | Same |
-| Row spacing | Compact, Standard, Relaxed | Same |
-| Checkbox | Rounded square, Square | Same |
-| Completed tasks | Strike and fade, Strike only, Fade only | Strike only (fixed) |
-| Completion effect | Instant, Pop, Ink | Instant (fixed) |
-| Row dividers | Inset (fixed) | Full width, Inset |
-| Graph connectors | Right angles (fixed) | Right angles, Curves |
+| Setting | Choices |
+| --- | --- |
+| Accent | Cobalt, Graphite, Pine, Iris |
+| Reading mode | Standard, Enhanced |
+| Row spacing | Compact, Standard, Relaxed |
+| Checkbox | Rounded square, Square |
+| Completion effect | Instant, Pop |
+| Graph connectors | Right angles, Curves |
 
 ![Cobalt, Graphite, Pine and Iris at phone width](screenshots/accents.png)
 
-For a review, try **Graphite + Standard + Full width** in Precision Enhanced. For tapping through tasks on a phone, try **Pine + Relaxed + Pop** in Precision.
+For a review, try Graphite with Enhanced reading mode and Standard spacing. On a phone, try Pine with Relaxed spacing and Pop.
 
 ## FAQ
 
+**Where is Precision Enhanced after updating from 1.1.0?**
+
+It is no longer a separate theme. If the app switches to Plain, select **Precision** in **Settings → Appearance**, set **Theme options → Reading mode** to **Enhanced**, then reselect your accent and connectors as needed.
+
+In the original Precision theme, Strike only maps to Enhanced, and Strike and fade maps to Standard. Reading mode now controls dividers and completed titles. Fade only and Ink have been removed and fall back to Standard and Instant respectively.
+
 **What do the colors in the graph mean?**
 
-![Cobalt with right angles above, Graphite in Precision Enhanced with curves below](screenshots/graph.png)
+![Standard mode with Cobalt and right angles above, Enhanced mode with Graphite and curves below](screenshots/graph.png)
 
 Open a folder with prerequisites and switch to the graph. Accent-colored nodes are ready, warm nodes are waiting, and gray nodes are complete. Ready nodes have the darkest fill in light mode and the brightest in dark mode. Ready nodes, connectors, selections and charts all respond to the accent. NextTodo still handles ordering, layout and dependencies.
 

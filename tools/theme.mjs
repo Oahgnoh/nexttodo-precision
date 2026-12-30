@@ -122,27 +122,25 @@ const options = [
   { id: 'accent', name: { zh: '强调色', en: 'Accent' }, choices: accents.map((a, i) => ({
     id: a.id, name: a.name, ...(i ? { light: accentTokens(a, 0), dark: accentTokens(a, 1) } : {}),
   })) },
+  // Keep the old completed/both and completed/strike keys for saved preferences.
+  // The preset only changes contrast, dividers and completed titles, never the accent or spacing.
+  { id: 'completed', name: { zh: '阅读模式', en: 'Reading mode' }, choices: [
+    { id: 'both', name: { zh: '标准', en: 'Standard' } },
+    {
+      id: 'strike', name: { zh: '增强', en: 'Enhanced' },
+      light: tokens(enhanced, 0), dark: tokens(enhanced, 1),
+      style: { rows: { done: 'strike' }, separators: 'full' },
+    },
+  ] },
   setting('density', '事项间距', 'Row spacing', [
     ['compact', '紧凑', 'Compact'], ['standard', '标准', 'Standard'], ['relaxed', '舒展', 'Relaxed'],
   ], density => ({ rows: { density }, ...(density === 'relaxed' ? { text: { leading: 'relaxed' } } : {}) })),
-  setting('completed', '已完成事项', 'Completed tasks', [
-    ['both', '划线并淡化', 'Strike and fade'], ['strike', '仅划线', 'Strike only'], ['fade', '仅淡化', 'Fade only'],
-  ], done => ({ rows: { done } })),
   setting('shape', '勾选框', 'Checkbox', [
     ['rounded', '小圆角方形', 'Rounded square'], ['square', '直角方形', 'Square'],
   ], shape => ({ checkbox: { shape } })),
   setting('effect', '完成动效', 'Completion effect', [
-    ['none', '即时完成', 'Instant'], ['pop', '轻微弹跳', 'Pop'], ['ink', '墨迹划线', 'Ink'],
+    ['none', '即时完成', 'Instant'], ['pop', '轻微弹跳', 'Pop'],
   ], done => ({ done })),
-];
-
-// NextTodo caps each theme at 256 combinations. Preserve all 216 original
-// combinations; the reading preset uses strike-only and instant completion.
-const enhancedOptions = [
-  ...options.filter(option => ['accent', 'density', 'shape'].includes(option.id)),
-  setting('separators', '列表分隔线', 'Row dividers', [
-    ['full', '通栏', 'Full width'], ['inset', '对齐文字', 'Inset'],
-  ], separators => ({ separators })),
   setting('edges', '关系图连线', 'Graph connectors', [
     ['elbow', '直角', 'Right angles'], ['curved', '曲线', 'Curves'],
   ], edges => ({ graph: { edges } })),
@@ -150,7 +148,7 @@ const enhancedOptions = [
 
 const name = { zh: '精工', en: 'Precision' };
 export function manifest(version, icons) {
-  const standard = {
+  const theme = {
     id: 'precision', name, base: 'plain', light: palette(0), dark: palette(1), style,
     folders: {
       red: '#C74B5C', orange: '#C56839', amber: '#BB792B', yellow: '#B09328', lime: '#79923A',
@@ -162,18 +160,12 @@ export function manifest(version, icons) {
   return {
     name, version, api: '1.4',
     description: {
-      zh: '紧凑清单与分层关系图，四套明暗配色，含对比度更高的「精工 · 增强」。',
-      en: 'Compact lists and clear graph states in four light and dark palettes, including higher-contrast Precision Enhanced.',
+      zh: '四套明暗配色，可切换标准与增强阅读模式，关系图可选直角或曲线。',
+      en: 'Four palettes for light and dark, Standard or Enhanced reading mode, and right-angle or curved graph connectors.',
     },
     author: { name: 'Oahgnoh', url: 'https://github.com/Oahgnoh' },
     categories: ['theme'], screens: ['phone', 'computer'], icon: 'icon.svg',
     screenshots: ['screenshots/light.png', 'screenshots/dark.png', 'screenshots/graph.png', 'screenshots/accents.png'],
-    themes: [standard, {
-      ...standard, id: 'precision-enhanced', name: { zh: '精工 · 增强', en: 'Precision Enhanced' },
-      light: { ...standard.light, ...tokens(enhanced, 0) },
-      dark: { ...standard.dark, ...tokens(enhanced, 1) },
-      style: { ...style, rows: { ...style.rows, done: 'strike' }, separators: 'full' },
-      options: enhancedOptions,
-    }],
+    themes: [theme],
   };
 }

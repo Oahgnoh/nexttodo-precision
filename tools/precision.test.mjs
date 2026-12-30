@@ -4,7 +4,7 @@ import test from 'node:test';
 import { files } from './generate.mjs';
 
 const plugin = JSON.parse(readFileSync('plugin.json'));
-const [theme, enhanced] = plugin.themes;
+const [theme] = plugin.themes;
 
 test('the generated manifest and assets match the sources byte for byte', () => {
   for (const [path, value] of Object.entries(files())) {
@@ -12,14 +12,12 @@ test('the generated manifest and assets match the sources byte for byte', () => 
   }
 });
 
-test('both themes share 24 glyphs, 14 folder colors and a click; no pages or permissions', () => {
+test('one Precision entry with 24 glyphs, 14 folder colors and a click; no pages or permissions', () => {
   assert.deepEqual(Object.keys(plugin).sort(), [
     'api', 'author', 'categories', 'description', 'icon', 'name', 'screens', 'screenshots', 'themes', 'version',
   ]);
   assert.equal(plugin.api, '1.4');
-  assert.deepEqual(plugin.themes.map(t => t.id), ['precision', 'precision-enhanced']);
-  assert.deepEqual(Object.keys(enhanced).sort(), Object.keys(theme).sort());
-  for (const key of ['icons', 'sounds', 'folders']) assert.deepEqual(enhanced[key], theme[key]);
+  assert.deepEqual(plugin.themes.map(t => t.id), ['precision']);
   assert.deepEqual(plugin.categories, ['theme']);
   assert.deepEqual(Object.keys(theme).sort(), [
     'base', 'dark', 'folders', 'icons', 'id', 'light', 'name', 'options', 'sounds', 'style',
@@ -83,6 +81,18 @@ function contrast(colors, a, b, min = 4.5) {
   return ratio;
 }
 
+test('six settings preserve compatible preference keys and reset to the base on first choice', () => {
+  assert.deepEqual(theme.options.map(o => [o.id, ...o.choices.map(c => c.id)]), [
+    ['accent', 'cobalt', 'graphite', 'pine', 'iris'], ['completed', 'both', 'strike'],
+    ['density', 'compact', 'standard', 'relaxed'], ['shape', 'rounded', 'square'],
+    ['effect', 'none', 'pop'], ['edges', 'elbow', 'curved'],
+  ]);
+  for (const option of theme.options) assert.deepEqual(Object.keys(option.choices[0]).sort(), ['id', 'name']);
+  const reading = theme.options[1];
+  assert.deepEqual(reading.name, { zh: '阅读模式', en: 'Reading mode' });
+  assert.deepEqual(reading.choices.map(c => c.name), [{ zh: '标准', en: 'Standard' }, { zh: '增强', en: 'Enhanced' }]);
+});
+
 test('graph states have a consistent lightness order, even without hue', () => {
   // Internal design floors for fills, not WCAG text thresholds. Check each palette
   // once, including full-severity Machado et al. (2009) colour vision simulations.
@@ -91,10 +101,10 @@ test('graph states have a consistent lightness order, even without hue', () => {
     [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
     [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]],
   ];
-  for (const t of plugin.themes) for (const mode of ['light', 'dark']) {
+  for (const reading of theme.options[1].choices) for (const mode of ['light', 'dark']) {
     const canvases = new Set();
-    for (const choice of t.options[0].choices) {
-      const c = { ...t[mode], ...choice[mode] };
+    for (const choice of theme.options[0].choices) {
+      const c = { ...theme[mode], ...choice[mode], ...reading[mode] };
       canvases.add(c.surface);
       const states = [c['graph-ready'], c['graph-waiting'], c['graph-done']];
       if (mode === 'dark') states.reverse();
@@ -105,7 +115,7 @@ test('graph states have a consistent lightness order, even without hue', () => {
           const [r, g, b] = matrix.map(row => Math.max(0, Math.min(1, row.reduce((v, w, i) => v + w * rgb[i], 0))));
           return 0.2126 * r + 0.7152 * g + 0.0722 * b;
         });
-        assert.ok(low < mid && mid < high, `${t.id}/${choice.id}/${mode}: graph order`);
+        assert.ok(low < mid && mid < high, `${reading.id}/${choice.id}/${mode}: graph order`);
         assert.ok((high + 0.05) / (low + 0.05) >= 1.3, `${choice.id}/${mode}: ready vs done`);
       }
       contrast(c, 'graph-ready', 'graph-done', 1.48);
@@ -120,26 +130,22 @@ test('graph states have a consistent lightness order, even without hue', () => {
   }
 });
 
-for (const [base, total, defaults] of [
-  [theme, 216, { accent: 'cobalt', density: 'compact', completed: 'both', shape: 'rounded', effect: 'none' }],
-  [enhanced, 96, { accent: 'cobalt', density: 'compact', shape: 'rounded', separators: 'full', edges: 'elbow' }],
-]) test(`${base.id}: ${total} unique combinations in both modes, no lost settings`, () => {
-  assert.deepEqual(Object.fromEntries(base.options.map(o => [o.id, o.choices[0].id])), defaults);
+test('192 unique combinations in light and dark; reading mode keeps all independent options', () => {
   const accents = {
     cobalt: ['#214FB6', '#9BBCFF'], graphite: ['#374151', '#D3DAE5'],
     pine: ['#176451', '#86D4BC'], iris: ['#5C4BA8', '#BCB0FF'],
   };
   let combinations = [[]];
-  for (const option of base.options) {
+  for (const option of theme.options) {
     assert.ok(option.name.en && option.name.zh);
     assert.equal(new Set(option.choices.map(c => c.id)).size, option.choices.length);
     combinations = combinations.flatMap(set => option.choices.map(choice => [...set, choice]));
   }
   const unique = new Set();
   for (const choices of combinations) {
-    const { accent, density, completed = 'strike', shape, effect = 'none', separators = 'inset', edges = 'elbow' } =
-      Object.fromEntries(choices.map((choice, i) => [base.options[i].id, choice.id]));
-    let value = { light: base.light, dark: base.dark, style: base.style };
+    const [accent, completed, density, shape, effect, edges] = choices.map(choice => choice.id);
+    const enhanced = completed === 'strike';
+    let value = { light: theme.light, dark: theme.dark, style: theme.style };
     for (const { name, id, ...patch } of choices) {
       assert.ok(name.en && name.zh && id);
       value = merge(value, patch);
@@ -148,11 +154,12 @@ for (const [base, total, defaults] of [
     const { light, dark, style } = value;
     assert.deepEqual(style.rows, { look: 'list', density, done: completed });
     assert.equal(style.text.leading, density === 'relaxed' ? 'relaxed' : 'standard');
-    assert.equal(style.separators, separators);
+    assert.equal(style.separators, enhanced ? 'full' : 'inset');
     assert.deepEqual(style.graph, { radius: 6, edges, width: 2 });
     assert.deepEqual(style.checkbox, { shape, stroke: 2, mark: 'fill' });
     assert.equal(style.done, effect);
     assert.deepEqual([light.primary, dark.primary], accents[accent]);
+    assert.deepEqual([light.text, dark.text], enhanced ? ['#101621', '#FFFFFF'] : ['#202632', '#EBF0F7']);
     assert.deepEqual(Object.keys(light).sort(), Object.keys(dark).sort());
     for (const c of [light, dark]) {
       for (let i = 1; i <= 4; ++i) assert.equal(c[`background-${i}`], c.surface);
@@ -160,7 +167,7 @@ for (const [base, total, defaults] of [
       contrast(c, 'primary', 'selection');
       contrast(c, 'on-primary-container', 'graph-ready');
       contrast(c, 'selection', 'group', 1.25);
-      if (base === enhanced) {
+      if (enhanced) {
         contrast(c, 'outline-variant', 'group', 1.8);
         contrast(c, 'text-variant', 'group', 9);
       }
@@ -183,6 +190,6 @@ for (const [base, total, defaults] of [
       }
     }
   }
-  assert.equal(unique.size, total);
-  assert.ok(total <= 256);
+  assert.equal(unique.size, 192);
+  assert.ok(combinations.length <= 256);
 });

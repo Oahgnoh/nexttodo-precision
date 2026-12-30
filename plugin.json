@@ -3,11 +3,11 @@
     "zh": "精工",
     "en": "Precision"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "api": "1.4",
   "description": {
-    "zh": "紧凑清单与分层关系图，四套明暗配色，含对比度更高的「精工 · 增强」。",
-    "en": "Compact lists and clear graph states in four light and dark palettes, including higher-contrast Precision Enhanced."
+    "zh": "四套明暗配色，可切换标准与增强阅读模式，关系图可选直角或曲线。",
+    "en": "Four palettes for light and dark, Standard or Enhanced reading mode, and right-angle or curved graph connectors."
   },
   "author": {
     "name": "Oahgnoh",
@@ -400,6 +400,49 @@
           ]
         },
         {
+          "id": "completed",
+          "name": {
+            "zh": "阅读模式",
+            "en": "Reading mode"
+          },
+          "choices": [
+            {
+              "id": "both",
+              "name": {
+                "zh": "标准",
+                "en": "Standard"
+              }
+            },
+            {
+              "id": "strike",
+              "name": {
+                "zh": "增强",
+                "en": "Enhanced"
+              },
+              "light": {
+                "text": "#101621",
+                "text-variant": "#303C4D",
+                "outline": "#414F64",
+                "outline-variant": "#AFB9C8",
+                "graph-done": "#FAFBFC"
+              },
+              "dark": {
+                "text": "#FFFFFF",
+                "text-variant": "#DAE3EF",
+                "outline": "#CBDAEC",
+                "outline-variant": "#66778C",
+                "graph-done": "#1C242E"
+              },
+              "style": {
+                "rows": {
+                  "done": "strike"
+                },
+                "separators": "full"
+              }
+            }
+          ]
+        },
+        {
           "id": "density",
           "name": {
             "zh": "事项间距",
@@ -437,46 +480,6 @@
                 },
                 "text": {
                   "leading": "relaxed"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "completed",
-          "name": {
-            "zh": "已完成事项",
-            "en": "Completed tasks"
-          },
-          "choices": [
-            {
-              "id": "both",
-              "name": {
-                "zh": "划线并淡化",
-                "en": "Strike and fade"
-              }
-            },
-            {
-              "id": "strike",
-              "name": {
-                "zh": "仅划线",
-                "en": "Strike only"
-              },
-              "style": {
-                "rows": {
-                  "done": "strike"
-                }
-              }
-            },
-            {
-              "id": "fade",
-              "name": {
-                "zh": "仅淡化",
-                "en": "Fade only"
-              },
-              "style": {
-                "rows": {
-                  "done": "fade"
                 }
               }
             }
@@ -532,486 +535,6 @@
               },
               "style": {
                 "done": "pop"
-              }
-            },
-            {
-              "id": "ink",
-              "name": {
-                "zh": "墨迹划线",
-                "en": "Ink"
-              },
-              "style": {
-                "done": "ink"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "precision-enhanced",
-      "name": {
-        "zh": "精工 · 增强",
-        "en": "Precision Enhanced"
-      },
-      "base": "plain",
-      "light": {
-        "text": "#101621",
-        "text-variant": "#303C4D",
-        "outline": "#414F64",
-        "outline-variant": "#AFB9C8",
-        "warn": "#864608",
-        "on-warn": "#FFFFFF",
-        "error": "#AD2B43",
-        "error-container": "#FCE6E9",
-        "inverse-surface": "#232C39",
-        "on-inverse-surface": "#F6F8FC",
-        "graph-waiting": "#F4DFBC",
-        "graph-done": "#FAFBFC",
-        "surface": "#F1F4F8",
-        "surface-low": "#F8FAFD",
-        "group": "#FFFFFF",
-        "surface-container": "#E7ECF3",
-        "surface-high": "#DFE6EF",
-        "background-1": "#F1F4F8",
-        "background-2": "#F1F4F8",
-        "background-3": "#F1F4F8",
-        "background-4": "#F1F4F8",
-        "primary": "#214FB6",
-        "on-primary": "#FFFFFF",
-        "primary-container": "#E3EBFF",
-        "on-primary-container": "#123270",
-        "selection": "#C9DCFF",
-        "on-selection": "#123270",
-        "inverse-primary": "#9BBCFF",
-        "rail": "#627DAF",
-        "graph-ready": "#A6C8F7",
-        "graph-edge": "#5676AD",
-        "chart-1": "#214FB6",
-        "chart-2": "#A35621",
-        "chart-3": "#147263",
-        "chart-4": "#7455A4",
-        "chart-5": "#AC405F"
-      },
-      "dark": {
-        "text": "#FFFFFF",
-        "text-variant": "#DAE3EF",
-        "outline": "#CBDAEC",
-        "outline-variant": "#66778C",
-        "warn": "#F4BA79",
-        "on-warn": "#341F0B",
-        "error": "#FFA3B0",
-        "error-container": "#522530",
-        "inverse-surface": "#E5EAF2",
-        "on-inverse-surface": "#202632",
-        "graph-waiting": "#473722",
-        "graph-done": "#1C242E",
-        "surface": "#10151C",
-        "surface-low": "#181F29",
-        "group": "#202936",
-        "surface-container": "#273343",
-        "surface-high": "#313E50",
-        "background-1": "#10151C",
-        "background-2": "#10151C",
-        "background-3": "#10151C",
-        "background-4": "#10151C",
-        "primary": "#9BBCFF",
-        "on-primary": "#102B59",
-        "primary-container": "#203457",
-        "on-primary-container": "#F2F5FA",
-        "selection": "#2B4C80",
-        "on-selection": "#FAFBFF",
-        "inverse-primary": "#214FB6",
-        "rail": "#839FCF",
-        "graph-ready": "#254D81",
-        "graph-edge": "#809FCC",
-        "chart-1": "#9BBCFF",
-        "chart-2": "#EDAB7A",
-        "chart-3": "#79CCB4",
-        "chart-4": "#C2A6FA",
-        "chart-5": "#F295AD"
-      },
-      "style": {
-        "radius": {
-          "card": 8,
-          "control": 6,
-          "dialog": 12
-        },
-        "cards": "inset",
-        "edge": "line",
-        "separators": "full",
-        "controls": "plain",
-        "title": {
-          "weight": 600,
-          "tracking": 0
-        },
-        "text": {
-          "weight": 400,
-          "leading": "standard"
-        },
-        "icons": "regular",
-        "rows": {
-          "look": "list",
-          "density": "compact",
-          "done": "strike"
-        },
-        "checkbox": {
-          "shape": "rounded",
-          "stroke": 2,
-          "mark": "fill"
-        },
-        "bar": {
-          "look": "solid",
-          "marker": "underline"
-        },
-        "panels": "solid",
-        "buttons": "filled",
-        "inputs": "outlined",
-        "badges": "outlined",
-        "today": "outline",
-        "graph": {
-          "radius": 6,
-          "edges": "elbow",
-          "width": 2
-        },
-        "motion": {
-          "look": "plain",
-          "speed": 110
-        },
-        "done": "none"
-      },
-      "folders": {
-        "red": "#C74B5C",
-        "orange": "#C56839",
-        "amber": "#BB792B",
-        "yellow": "#B09328",
-        "lime": "#79923A",
-        "green": "#408B5D",
-        "teal": "#23877A",
-        "cyan": "#2286A3",
-        "blue": "#3D73C9",
-        "indigo": "#5661B6",
-        "purple": "#895EB5",
-        "pink": "#BB5187",
-        "brown": "#966A50",
-        "gray": "#717E91"
-      },
-      "icons": {
-        "next": "icons/next.svg",
-        "calendar": "icons/calendar.svg",
-        "folder": "icons/folder.svg",
-        "done": "icons/done.svg",
-        "plugins": "icons/plugins.svg",
-        "search": "icons/search.svg",
-        "settings": "icons/settings.svg",
-        "add": "icons/add.svg",
-        "more": "icons/more.svg",
-        "filter": "icons/filter.svg",
-        "list": "icons/list.svg",
-        "graph": "icons/graph.svg",
-        "back": "icons/back.svg",
-        "close": "icons/close.svg",
-        "delete": "icons/delete.svg",
-        "undo": "icons/undo.svg",
-        "reminder": "icons/reminder.svg",
-        "repeat": "icons/repeat.svg",
-        "due": "icons/due.svg",
-        "start": "icons/start.svg",
-        "from": "icons/from.svg",
-        "tag": "icons/tag.svg",
-        "attachment": "icons/attachment.svg",
-        "people": "icons/people.svg"
-      },
-      "sounds": {
-        "done": "sounds/done.wav"
-      },
-      "options": [
-        {
-          "id": "accent",
-          "name": {
-            "zh": "强调色",
-            "en": "Accent"
-          },
-          "choices": [
-            {
-              "id": "cobalt",
-              "name": {
-                "zh": "钴蓝",
-                "en": "Cobalt"
-              }
-            },
-            {
-              "id": "graphite",
-              "name": {
-                "zh": "石墨",
-                "en": "Graphite"
-              },
-              "light": {
-                "surface": "#F2F3F5",
-                "surface-low": "#F9FAFB",
-                "group": "#FFFFFF",
-                "surface-container": "#E9EBEE",
-                "surface-high": "#E1E4E9",
-                "background-1": "#F2F3F5",
-                "background-2": "#F2F3F5",
-                "background-3": "#F2F3F5",
-                "background-4": "#F2F3F5",
-                "primary": "#374151",
-                "on-primary": "#FFFFFF",
-                "primary-container": "#E2E7EE",
-                "on-primary-container": "#263243",
-                "selection": "#C7D3E2",
-                "on-selection": "#263243",
-                "inverse-primary": "#D3DAE5",
-                "rail": "#727E90",
-                "graph-ready": "#B5C3D5",
-                "graph-edge": "#657389",
-                "chart-1": "#374151",
-                "chart-2": "#9B5924",
-                "chart-3": "#227360",
-                "chart-4": "#3E65A2",
-                "chart-5": "#994C6C"
-              },
-              "dark": {
-                "surface": "#121416",
-                "surface-low": "#1C1F23",
-                "group": "#25292F",
-                "surface-container": "#2E333A",
-                "surface-high": "#383E47",
-                "background-1": "#121416",
-                "background-2": "#121416",
-                "background-3": "#121416",
-                "background-4": "#121416",
-                "primary": "#D3DAE5",
-                "on-primary": "#222C3A",
-                "primary-container": "#313C4C",
-                "on-primary-container": "#F2F5FA",
-                "selection": "#46566C",
-                "on-selection": "#FAFBFF",
-                "inverse-primary": "#374151",
-                "rail": "#A1ADBD",
-                "graph-ready": "#414F64",
-                "graph-edge": "#96A6BD",
-                "chart-1": "#D3DAE5",
-                "chart-2": "#E4AE7E",
-                "chart-3": "#84C8B1",
-                "chart-4": "#87AFEF",
-                "chart-5": "#DE94B8"
-              }
-            },
-            {
-              "id": "pine",
-              "name": {
-                "zh": "松针",
-                "en": "Pine"
-              },
-              "light": {
-                "surface": "#EFF5F2",
-                "surface-low": "#F7FBF9",
-                "group": "#FFFFFF",
-                "surface-container": "#E4EEE9",
-                "surface-high": "#DBE7E1",
-                "background-1": "#EFF5F2",
-                "background-2": "#EFF5F2",
-                "background-3": "#EFF5F2",
-                "background-4": "#EFF5F2",
-                "primary": "#176451",
-                "on-primary": "#FFFFFF",
-                "primary-container": "#DDF2EB",
-                "on-primary-container": "#093D30",
-                "selection": "#BCE6D7",
-                "on-selection": "#093D30",
-                "inverse-primary": "#86D4BC",
-                "rail": "#4D8476",
-                "graph-ready": "#8FCEB7",
-                "graph-edge": "#447D70",
-                "chart-1": "#176451",
-                "chart-2": "#A35326",
-                "chart-3": "#365EAA",
-                "chart-4": "#75529B",
-                "chart-5": "#A63B62"
-              },
-              "dark": {
-                "surface": "#0F1716",
-                "surface-low": "#182220",
-                "group": "#202C29",
-                "surface-container": "#263734",
-                "surface-high": "#30423E",
-                "background-1": "#0F1716",
-                "background-2": "#0F1716",
-                "background-3": "#0F1716",
-                "background-4": "#0F1716",
-                "primary": "#86D4BC",
-                "on-primary": "#092F25",
-                "primary-container": "#153E35",
-                "on-primary-container": "#F2F5FA",
-                "selection": "#20594B",
-                "on-selection": "#FAFBFF",
-                "inverse-primary": "#176451",
-                "rail": "#72B6A2",
-                "graph-ready": "#145442",
-                "graph-edge": "#74AD9C",
-                "chart-1": "#86D4BC",
-                "chart-2": "#EAA66F",
-                "chart-3": "#93B6F5",
-                "chart-4": "#C4A5F0",
-                "chart-5": "#F89CB9"
-              }
-            },
-            {
-              "id": "iris",
-              "name": {
-                "zh": "鸢尾",
-                "en": "Iris"
-              },
-              "light": {
-                "surface": "#F4F2F8",
-                "surface-low": "#FAF9FD",
-                "group": "#FFFFFF",
-                "surface-container": "#ECE9F3",
-                "surface-high": "#E5E1EF",
-                "background-1": "#F4F2F8",
-                "background-2": "#F4F2F8",
-                "background-3": "#F4F2F8",
-                "background-4": "#F4F2F8",
-                "primary": "#5C4BA8",
-                "on-primary": "#FFFFFF",
-                "primary-container": "#ECE8FF",
-                "on-primary-container": "#362775",
-                "selection": "#DAD1FC",
-                "on-selection": "#362775",
-                "inverse-primary": "#BCB0FF",
-                "rail": "#7D73AC",
-                "graph-ready": "#C6B8F6",
-                "graph-edge": "#776AAA",
-                "chart-1": "#5C4BA8",
-                "chart-2": "#9E561F",
-                "chart-3": "#136F60",
-                "chart-4": "#245FA5",
-                "chart-5": "#AA4059"
-              },
-              "dark": {
-                "surface": "#15131D",
-                "surface-low": "#1E1C29",
-                "group": "#292635",
-                "surface-container": "#332F42",
-                "surface-high": "#403B50",
-                "background-1": "#15131D",
-                "background-2": "#15131D",
-                "background-3": "#15131D",
-                "background-4": "#15131D",
-                "primary": "#BCB0FF",
-                "on-primary": "#271F53",
-                "primary-container": "#332D59",
-                "on-primary-container": "#F2F5FA",
-                "selection": "#493D79",
-                "on-selection": "#FAFBFF",
-                "inverse-primary": "#5C4BA8",
-                "rail": "#A69ACF",
-                "graph-ready": "#4D4380",
-                "graph-edge": "#A093D6",
-                "chart-1": "#BCB0FF",
-                "chart-2": "#F1B06C",
-                "chart-3": "#72CBAF",
-                "chart-4": "#8BBDFE",
-                "chart-5": "#F19AAC"
-              }
-            }
-          ]
-        },
-        {
-          "id": "density",
-          "name": {
-            "zh": "事项间距",
-            "en": "Row spacing"
-          },
-          "choices": [
-            {
-              "id": "compact",
-              "name": {
-                "zh": "紧凑",
-                "en": "Compact"
-              }
-            },
-            {
-              "id": "standard",
-              "name": {
-                "zh": "标准",
-                "en": "Standard"
-              },
-              "style": {
-                "rows": {
-                  "density": "standard"
-                }
-              }
-            },
-            {
-              "id": "relaxed",
-              "name": {
-                "zh": "舒展",
-                "en": "Relaxed"
-              },
-              "style": {
-                "rows": {
-                  "density": "relaxed"
-                },
-                "text": {
-                  "leading": "relaxed"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "shape",
-          "name": {
-            "zh": "勾选框",
-            "en": "Checkbox"
-          },
-          "choices": [
-            {
-              "id": "rounded",
-              "name": {
-                "zh": "小圆角方形",
-                "en": "Rounded square"
-              }
-            },
-            {
-              "id": "square",
-              "name": {
-                "zh": "直角方形",
-                "en": "Square"
-              },
-              "style": {
-                "checkbox": {
-                  "shape": "square"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "separators",
-          "name": {
-            "zh": "列表分隔线",
-            "en": "Row dividers"
-          },
-          "choices": [
-            {
-              "id": "full",
-              "name": {
-                "zh": "通栏",
-                "en": "Full width"
-              }
-            },
-            {
-              "id": "inset",
-              "name": {
-                "zh": "对齐文字",
-                "en": "Inset"
-              },
-              "style": {
-                "separators": "inset"
               }
             }
           ]
