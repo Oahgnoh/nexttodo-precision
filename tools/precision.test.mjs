@@ -12,15 +12,21 @@ test('the generated manifest and assets match the sources byte for byte', () => 
   }
 });
 
+test('the plugin icon stays transparent when NextTodo tints its silhouette', () => {
+  assert.equal(plugin.icon, 'icon.svg');
+  const logo = readFileSync(plugin.icon, 'utf8');
+  assert.match(logo, /viewBox="0 0 24 24"/);
+  assert.match(logo, /^<svg\b[^>]*>\s*<path\b[^>]*\/>\s*<\/svg>\s*$/);
+  assert.match(logo, /\bfill="none"/);
+  assert.match(logo, /\bstroke="currentColor"/);
+  assert.doesNotMatch(logo, /(?:script|href|<image|style|url\()/i);
+});
+
 test('one Precision entry with 24 glyphs, 14 folder colors and a click; no pages or permissions', () => {
   assert.deepEqual(Object.keys(plugin).sort(), [
     'api', 'author', 'categories', 'description', 'icon', 'name', 'screens', 'screenshots', 'themes', 'version',
   ]);
   assert.equal(plugin.api, '1.4');
-  assert.equal(plugin.icon, 'icon.svg');
-  const logo = readFileSync(plugin.icon, 'utf8');
-  assert.match(logo, /viewBox="0 0 96 96"/);
-  assert.doesNotMatch(logo, /(?:script|href|<image|<style|url\()/i);
   assert.deepEqual(plugin.themes.map(t => t.id), ['precision']);
   assert.deepEqual(plugin.categories, ['theme']);
   assert.deepEqual(Object.keys(theme).sort(), [
