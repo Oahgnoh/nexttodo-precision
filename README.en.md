@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [Download plugin](https://github.com/Oahgnoh/nexttodo-precision/releases/latest/download/plugin.zip)
 
-A NextTodo theme for switching between long lists and dependency graphs. The accent marks selections and ready tasks, while warm tones signal waiting and reminders. No wallpaper, glass or card shadows.
+A NextTodo theme for switching between long lists and dependency graphs. The accent marks selections and ready tasks, while warm tones signal waiting and reminders. Tags use a soft tint and completed tasks get a check without a solid fill. No wallpaper, glass or card shadows.
 
 **One theme, two reading modes.** Standard aligns dividers with the text and strikes through and fades completed titles. Enhanced increases text and outline contrast, uses full-width dividers and strikes through completed titles without fading them.
 
@@ -47,7 +47,7 @@ In the original Precision theme, Strike only maps to Enhanced, and Strike and fa
 
 ![Standard mode with Cobalt and right angles above, Enhanced mode with Graphite and curves below](screenshots/graph.png)
 
-Open a folder with prerequisites and switch to the graph. Accent-colored nodes are ready, warm nodes are waiting, and gray nodes are complete. Ready nodes have the darkest fill in light mode and the brightest in dark mode. Ready nodes, connectors, selections and charts all respond to the accent. NextTodo still handles ordering, layout and dependencies.
+Open a folder with prerequisites and switch to the graph. Accent-colored nodes are ready and warm nodes are waiting. Completed nodes are near-white in light mode and dark gray in dark mode. Ready nodes have the darkest fill in light mode and the brightest in dark mode. Ready nodes, connectors, selections and charts all respond to the accent. NextTodo still handles ordering, layout and dependencies.
 
 **What permissions does it need?**
 

@@ -11,14 +11,14 @@ const neutral = {
   'inverse-surface':    ['#232C39', '#E5EAF2'],
   'on-inverse-surface': ['#F6F8FC', '#202632'],
   'graph-waiting':      ['#F4DFBC', '#473722'],
-  'graph-done':         ['#EEF0F3', '#252D36'],
+  'graph-done':         ['#FBFCFE', '#252D36'],
 };
 
 // Independent of accent: increasing contrast must never replace the selected hue.
 const enhanced = {
-  text: ['#101621', '#FFFFFF'], 'text-variant': ['#303C4D', '#DAE3EF'],
-  outline: ['#414F64', '#CBDAEC'], 'outline-variant': ['#AFB9C8', '#66778C'],
-  'graph-done': ['#FAFBFC', '#1C242E'],
+  text: ['#101621', '#FFFFFF'], 'text-variant': ['#303C4D', '#C6D2E2'],
+  outline: ['#414F64', '#CBDAEC'], 'outline-variant': ['#AFB9C8', '#546479'],
+  'graph-done': ['#FFFFFF', '#1C242E'],
 };
 
 function tokens(pairs, mode) {
@@ -30,49 +30,49 @@ const accents = [
   {
     id: 'cobalt', name: { zh: '钴蓝', en: 'Cobalt' },
     surfaces: {
-      surface: ['#F1F4F8', '#10151C'], 'surface-low': ['#F8FAFD', '#181F29'],
+      surface: ['#EAEFF6', '#10151C'], 'surface-low': ['#F8FAFD', '#181F29'],
       group: ['#FFFFFF', '#202936'], 'surface-container': ['#E7ECF3', '#273343'],
       'surface-high': ['#DFE6EF', '#313E50'],
     },
     primary: ['#214FB6', '#9BBCFF'], ink: ['#123270', '#102B59'],
-    container: ['#E3EBFF', '#203457'], selection: ['#C9DCFF', '#2B4C80'],
-    ready: ['#A6C8F7', '#254D81'], edge: ['#5676AD', '#809FCC'], rail: ['#627DAF', '#839FCF'],
+    container: ['#E3EBFF', '#203457'], selection: ['#C9DCFF', '#2B4063'],
+    ready: ['#A6C8F7', '#254D81'], edge: ['#5676AD', '#708FBC'], rail: ['#627DAF', '#839FCF'],
     chart: [['#A35621', '#EDAB7A'], ['#147263', '#79CCB4'], ['#7455A4', '#C2A6FA'], ['#AC405F', '#F295AD']],
   },
   {
     id: 'graphite', name: { zh: '石墨', en: 'Graphite' },
     surfaces: {
-      surface: ['#F2F3F5', '#121416'], 'surface-low': ['#F9FAFB', '#1C1F23'],
+      surface: ['#ECEEF2', '#121416'], 'surface-low': ['#F9FAFB', '#1C1F23'],
       group: ['#FFFFFF', '#25292F'], 'surface-container': ['#E9EBEE', '#2E333A'],
       'surface-high': ['#E1E4E9', '#383E47'],
     },
     primary: ['#374151', '#D3DAE5'], ink: ['#263243', '#222C3A'],
     container: ['#E2E7EE', '#313C4C'], selection: ['#C7D3E2', '#46566C'],
-    ready: ['#B5C3D5', '#414F64'], edge: ['#657389', '#96A6BD'], rail: ['#727E90', '#A1ADBD'],
+    ready: ['#B5C3D5', '#414F64'], edge: ['#657389', '#8391A7'], rail: ['#727E90', '#A1ADBD'],
     chart: [['#9B5924', '#E4AE7E'], ['#227360', '#84C8B1'], ['#3E65A2', '#87AFEF'], ['#994C6C', '#DE94B8']],
   },
   {
     id: 'pine', name: { zh: '松针', en: 'Pine' },
     surfaces: {
-      surface: ['#EFF5F2', '#0F1716'], 'surface-low': ['#F7FBF9', '#182220'],
+      surface: ['#E8F0EC', '#0F1716'], 'surface-low': ['#F7FBF9', '#182220'],
       group: ['#FFFFFF', '#202C29'], 'surface-container': ['#E4EEE9', '#263734'],
       'surface-high': ['#DBE7E1', '#30423E'],
     },
     primary: ['#176451', '#86D4BC'], ink: ['#093D30', '#092F25'],
     container: ['#DDF2EB', '#153E35'], selection: ['#BCE6D7', '#20594B'],
-    ready: ['#8FCEB7', '#145442'], edge: ['#447D70', '#74AD9C'], rail: ['#4D8476', '#72B6A2'],
+    ready: ['#8FCEB7', '#145442'], edge: ['#447D70', '#639987'], rail: ['#4D8476', '#72B6A2'],
     chart: [['#A35326', '#EAA66F'], ['#365EAA', '#93B6F5'], ['#75529B', '#C4A5F0'], ['#A63B62', '#F89CB9']],
   },
   {
     id: 'iris', name: { zh: '鸢尾', en: 'Iris' },
     surfaces: {
-      surface: ['#F4F2F8', '#15131D'], 'surface-low': ['#FAF9FD', '#1E1C29'],
+      surface: ['#EEEBF5', '#15131D'], 'surface-low': ['#FAF9FD', '#1E1C29'],
       group: ['#FFFFFF', '#292635'], 'surface-container': ['#ECE9F3', '#332F42'],
       'surface-high': ['#E5E1EF', '#403B50'],
     },
     primary: ['#5C4BA8', '#BCB0FF'], ink: ['#362775', '#271F53'],
     container: ['#ECE8FF', '#332D59'], selection: ['#DAD1FC', '#493D79'],
-    ready: ['#C6B8F6', '#4D4380'], edge: ['#776AAA', '#A093D6'], rail: ['#7D73AC', '#A69ACF'],
+    ready: ['#C6B8F6', '#4D4380'], edge: ['#776AAA', '#9386C6'], rail: ['#7D73AC', '#A69ACF'],
     chart: [['#9E561F', '#F1B06C'], ['#136F60', '#72CBAF'], ['#245FA5', '#8BBDFE'], ['#AA4059', '#F19AAC']],
   },
 ];
@@ -104,9 +104,9 @@ const style = {
   cards: 'inset', edge: 'line', separators: 'inset', controls: 'plain',
   title: { weight: 600, tracking: 0 }, text: { weight: 400, leading: 'standard' },
   icons: 'regular', rows: { look: 'list', density: 'compact', done: 'both' },
-  checkbox: { shape: 'rounded', stroke: 2, mark: 'fill' },
+  checkbox: { shape: 'rounded', stroke: 2, mark: 'check' },
   bar: { look: 'solid', marker: 'underline' }, panels: 'solid',
-  buttons: 'filled', inputs: 'outlined', badges: 'outlined', today: 'outline',
+  buttons: 'filled', inputs: 'outlined', badges: 'tonal', today: 'outline',
   graph: { radius: 6, edges: 'elbow', width: 2 },
   motion: { look: 'plain', speed: 110 }, done: 'none',
 };

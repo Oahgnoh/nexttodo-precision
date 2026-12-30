@@ -17,6 +17,10 @@ test('one Precision entry with 24 glyphs, 14 folder colors and a click; no pages
     'api', 'author', 'categories', 'description', 'icon', 'name', 'screens', 'screenshots', 'themes', 'version',
   ]);
   assert.equal(plugin.api, '1.4');
+  assert.equal(plugin.icon, 'icon.svg');
+  const logo = readFileSync(plugin.icon, 'utf8');
+  assert.match(logo, /viewBox="0 0 96 96"/);
+  assert.doesNotMatch(logo, /(?:script|href|<image|<style|url\()/i);
   assert.deepEqual(plugin.themes.map(t => t.id), ['precision']);
   assert.deepEqual(plugin.categories, ['theme']);
   assert.deepEqual(Object.keys(theme).sort(), [
@@ -121,7 +125,15 @@ test('graph states have a consistent lightness order, even without hue', () => {
       contrast(c, 'graph-ready', 'graph-done', 1.48);
       contrast(c, 'graph-ready', 'graph-waiting', 1.25);
       contrast(c, 'graph-waiting', 'graph-done', 1.12);
+      // Internal fill targets: keep the quietest node visible against the canvas.
+      contrast(c, 'graph-done', 'surface', 1.12);
       if (mode === 'dark') {
+        assert.ok(contrast(c, 'graph-edge', 'surface', 5) <= 6);
+        if (choice.id === 'cobalt') contrast(c, 'selection', 'graph-ready', 1.15);
+        if (reading.id === 'strike') {
+          assert.ok(contrast(c, 'outline-variant', 'group', 1.8) <= 2.5);
+          contrast(c, 'text', 'text-variant', 1.5);
+        }
         const layers = ['surface', 'surface-low', 'group', 'surface-container', 'surface-high'];
         for (let i = 1; i < layers.length; ++i) assert.ok(luminance(c[layers[i]]) > luminance(c[layers[i-1]]));
       }
@@ -156,7 +168,8 @@ test('192 unique combinations in light and dark; reading mode keeps all independ
     assert.equal(style.text.leading, density === 'relaxed' ? 'relaxed' : 'standard');
     assert.equal(style.separators, enhanced ? 'full' : 'inset');
     assert.deepEqual(style.graph, { radius: 6, edges, width: 2 });
-    assert.deepEqual(style.checkbox, { shape, stroke: 2, mark: 'fill' });
+    assert.deepEqual(style.checkbox, { shape, stroke: 2, mark: 'check' });
+    assert.equal(style.badges, 'tonal');
     assert.equal(style.done, effect);
     assert.deepEqual([light.primary, dark.primary], accents[accent]);
     assert.deepEqual([light.text, dark.text], enhanced ? ['#101621', '#FFFFFF'] : ['#202632', '#EBF0F7']);
